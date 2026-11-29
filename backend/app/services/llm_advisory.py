@@ -80,4 +80,5 @@ class LLMAdvisoryService:
         if not text:
             return ""
         text = re.sub(r'Bearer\s+[A-Za-z0-9_\-\.]{10,}', 'Bearer [REDACTED]', text)
+        text = re.sub(r'Api-Key:\s+[A-Za-z0-9_\-]{15,}', 'Api-Key: [REDACTED_KEY]', text)
         return re.sub(r'(?:sk-[a-zA-Z0-9_\-]{15,}|key=[a-zA-Z0-9_\-]{15,})', '[REDACTED_KEY]', text)
