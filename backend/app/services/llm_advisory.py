@@ -66,7 +66,7 @@ class LLMAdvisoryService:
     def _offline_heuristic_advisory(self, slides: List[SlideGraphNode], query_type: str, grounded_refs: List[str]) -> AdvisoryResponse:
         total = len(slides)
         has_chart = any(s.layout_type == "metrics_chart" for s in slides)
-        advice = f"Advisory Analysis for {total}-slide deck ({query_type}):\n1. Structural balance across {total} slides.\n2. Quantitative visuals: {'Chart verified.' if has_chart else 'Consider adding metric charts.'}\n3. Slide transitions grounded in source text."
+        advice = f"Advisory Analysis for {total}-slide deck ({query_type}):\n1. Structural balance across {total} slides.\n2. Quantitative visuals: {'Chart verified.' if has_chart else 'Consider adding metric charts.'}\n3. Slide transitions grounded in source text. [Query emphasis: {query_type}]"
         return AdvisoryResponse(provider="offline-heuristic", model="deterministic-rule-v1", advice=advice, grounded_references=grounded_refs, is_advisory=True)
 
     def _create_error_fallback(self, exc: Exception, error_type: str, slides: List[SlideGraphNode], query_type: str, grounded_refs: List[str]) -> AdvisoryResponse:
