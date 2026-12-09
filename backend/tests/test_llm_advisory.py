@@ -51,6 +51,14 @@ def test_credential_redaction_in_errors():
 def test_api_key_header_redaction():
     """Verify redaction utility redacts Api-Key headers without literals."""
     service = LLMAdvisoryService()
+
+    # Generate synthetic token dynamically at runtime
+    synthetic_key = "sk-" + ("0" * 24)
+    error_msg = f"Api-Key: {synthetic_key} failed to authenticate."
+
+    redacted = service._redact_secrets(error_msg)
+    assert synthetic_key not in redacted
+    assert "Api-Key: [REDACTED_KEY]" in redacted
 @pytest.mark.asyncio
 async def test_offline_heuristic_includes_layout_types():
     """Verify that offline heuristic advisory includes slide layout type information."""
