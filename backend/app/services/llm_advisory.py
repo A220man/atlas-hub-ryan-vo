@@ -89,6 +89,11 @@ class LLMAdvisoryService:
         return fallback
 
     def _redact_secrets(self, text: str) -> str:
+        """Redact sensitive API keys and bearer tokens from error messages.
+        
+        Replaces Bearer tokens and Api-Key headers with redacted markers,
+        as well as synthetic keys starting with "sk-" or containing "key=".
+        """
         if not text:
             return ""
         text = re.sub(r'Bearer\s+[A-Za-z0-9_\-\.]{10,}', 'Bearer [REDACTED]', text)
